@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    container_name: canteen-db-clone
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: canteen-clone
+    volumes:
+      - postgres_db:/var/lib/postgres_db/data
+
+volumes:
+  postgres_db:
+
+
+
+
+
+# services:
+#   db:
+#     image: postgres:17
+#     container_name: canteen-db-clone
+
+#     ports:
+#       - "5432:5432"
+#     environment:
+#       POSTRES_USER: postgres
+#       POSTGRES_PASSWORD: postgres
+#       POSTGRES_DB: canteen
+#     volumes:
+#       - db_info:/var/lib/db_info/data
+# volumes:
+#   db_info:
