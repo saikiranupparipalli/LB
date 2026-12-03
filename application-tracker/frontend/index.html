@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker — Preview</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <h1>Job Application Tracker</h1>
+          <p>Manage companies, open job roles, and candidate applications</p>
+        </div>
+        <!-- Status badge updated dynamically by the backend /health check -->
+        <span class="badge-preview" id="backend-status"
+          >Checking backend...</span
+        >
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary KPIs -->
+      <section class="stats-grid" aria-label="Summary">
+        <div class="stat-card">
+          <div class="stat-label">Companies</div>
+          <div class="stat-value" id="stat-companies">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Companies</div>
+          <div class="stat-value" id="stat-pending">0</div>
+        </div>
+        <!--
+      <div class="stat-card">
+        <div class="stat-label">Total Role Vacancies</div>
+        <div class="stat-value" id="stat-vacancies">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Applications</div>
+        <div class="stat-value" id="stat-applications">0</div>
+      </div>
+      --></section>
+
+      <!-- Navigation Tabs (only Companies active for Feature 1) -->
+      <nav class="tabs" role="tablist">
+        <!-- <button class="tab-btn" data-tab="applications">Applications</button> -->
+        <button class="tab-btn active" data-tab="companies">Companies</button>
+        <!-- <button class="tab-btn" data-tab="roles">Job Roles</button> -->
+      </nav>
+
+      <!-- Applications Panel (commented out until Feature 3)
+    <section id="panel-applications" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Applications</h2>
+          <input type="text" class="search-input" id="search-applications" placeholder="Filter candidate or company..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Qualification</th>
+                <th>Applied At</th>
+              </tr>
+            </thead>
+            <tbody id="applications-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>New Application</h2>
+        </div>
+        <form class="form-body" id="application-form">
+          <div class="field">
+            <label for="app-candidate">Candidate Name</label>
+            <input id="app-candidate" type="text" maxlength="30" required placeholder="e.g. Priya Sharma" />
+          </div>
+          <div class="field">
+            <label for="app-company">Company</label>
+            <select id="app-company" required></select>
+          </div>
+          <div class="field">
+            <label for="app-role">Job Role</label>
+            <select id="app-role" required></select>
+          </div>
+          <div class="field">
+            <label for="app-qualification">Qualification</label>
+            <textarea id="app-qualification" rows="3" required placeholder="e.g. B.Tech CSE, 2 yrs Node.js & Postgres"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Submit Application</button>
+        </form>
+      </div>
+    </section>
+    -->
+
+      <!-- Companies Panel (Feature 1) -->
+      <section id="panel-companies" class="panel active">
+        <div class="card">
+          <div class="card-header">
+            <h2>Companies</h2>
+            <input
+              type="text"
+              class="search-input"
+              id="search-companies"
+              placeholder="Filter companies..."
+            />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Company Name</th>
+                  <th>Domain</th>
+                  <th>Vacancies</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="companies-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Add Company</h2>
+          </div>
+          <form class="form-body" id="company-form">
+            <div class="field">
+              <label for="comp-name">Company Name</label>
+              <input
+                id="comp-name"
+                type="text"
+                maxlength="30"
+                required
+                placeholder="e.g. Acme Corp"
+              />
+            </div>
+            <div class="field">
+              <label for="comp-domain">Domain</label>
+              <input
+                id="comp-domain"
+                type="text"
+                maxlength="20"
+                required
+                placeholder="e.g. FinTech"
+              />
+            </div>
+            <div class="field">
+              <label for="comp-vacancies">Vacancies</label>
+              <input
+                id="comp-vacancies"
+                type="number"
+                min="0"
+                required
+                value="3"
+              />
+            </div>
+            <div class="field">
+              <label for="comp-status">Status</label>
+              <select id="comp-status">
+                <option value="PENDING">PENDING</option>
+                <option value="FILLED">FILLED</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Add Company</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Roles Panel (commented out until Feature 2)
+    <section id="panel-roles" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Job Roles</h2>
+          <input type="text" class="search-input" id="search-roles" placeholder="Filter roles..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Role / Domain Name</th>
+                <th>Available Vacancies</th>
+              </tr>
+            </thead>
+            <tbody id="roles-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Add Job Role</h2>
+        </div>
+        <form class="form-body" id="role-form">
+          <div class="field">
+            <label for="role-name">Role / Domain Name</label>
+            <input id="role-name" type="text" maxlength="30" required placeholder="e.g. Backend Engineer" />
+          </div>
+          <div class="field">
+            <label for="role-vacancies">Available Vacancies</label>
+            <input id="role-vacancies" type="number" min="0" required value="2" />
+          </div>
+          <button type="submit" class="btn-primary">Add Role</button>
+        </form>
+      </div>
+    </section>
+    --></main>
+
+    <!-- Module script to verify frontend -> backend (CORS) -> PostgreSQL connectivity -->
+    <script type="module">
+      import { checkBackendHealth } from "./js/api.js";
+
+      const statusBadge = document.getElementById("backend-status");
+
+      // Ping GET /health on the Express server and update the header badge
+      checkBackendHealth()
+        .then((data) => {
+          // Backend and DB responded successfully
+          statusBadge.textContent = data.ok
+            ? "Backend & DB Connected"
+            : "Backend Error";
+          statusBadge.classList.add(data.ok ? "connected" : "offline");
+        })
+        .catch(() => {
+          // Server is unreachable or CORS/network request failed
+          statusBadge.textContent = "Backend Offline (Dummy Mode)";
+          statusBadge.classList.add("offline");
+        });
+    </script>
+    <!-- <script>
+    // Dummy seed data matching db/schema.sql
+    const state = {
+      companies: [
+        { id: 1, company_name: "Acme FinTech", domains: "FinTech", vacancies: 5, status: "PENDING" },
+        { id: 2, company_name: "Nebula AI", domains: "AI / ML", vacancies: 3, status: "PENDING" },
+        { id: 3, company_name: "CloudCore", domains: "Cloud", vacancies: 0, status: "FILLED" },
+      ],
+      /* Commented out until Features 2 & 3
+      roles: [
+        { id: 1, domain_name: "Backend Engineer", available_vacancies: 4 },
+        { id: 2, domain_name: "Data Analyst", available_vacancies: 2 },
+        { id: 3, domain_name: "Frontend Developer", available_vacancies: 2 },
+      ],
+      applications: [
+        {
+          id: 1,
+          roles_id: 1,
+          companies_id: 1,
+          candidate_name: "Aarav Patel",
+          qualification: "B.Tech CSE, Node.js & PostgreSQL",
+          applied_at: "2026-12-01 10:15",
+        },
+        {
+          id: 2,
+          roles_id: 2,
+          companies_id: 2,
+          candidate_name: "Meera Nair",
+          qualification: "M.Sc Data Science, Python & SQL",
+          applied_at: "2026-12-02 14:40",
+        },
+      ],
+      */
+    };
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    function renderStats() {
+      document.getElementById("stat-companies").textContent = state.companies.length;
+      document.getElementById("stat-pending").textContent = state.companies.filter((c) => c.status === "PENDING").length;
+      /* Commented out until Features 2 & 3
+      document.getElementById("stat-vacancies").textContent = state.roles.reduce((sum, r) => sum + r.available_vacancies, 0);
+      document.getElementById("stat-applications").textContent = state.applications.length;
+      */
+    }
+
+    /* Commented out until Features 2 & 3
+    function renderSelects() {
+      const compSelect = document.getElementById("app-company");
+      compSelect.innerHTML = state.companies
+        .map((c) => `<option value="${c.id}">${c.company_name} (${c.status})</option>`)
+        .join("");
+
+      const roleSelect = document.getElementById("app-role");
+      roleSelect.innerHTML = state.roles
+        .map((r) => `<option value="${r.id}">${r.domain_name} (${r.available_vacancies} open)</option>`)
+        .join("");
+    }
+    */
+
+    function renderCompanies() {
+      const q = document.getElementById("search-companies").value.toLowerCase();
+      const rows = state.companies.filter(
+        (c) => c.company_name.toLowerCase().includes(q) || c.domains.toLowerCase().includes(q)
+      );
+      document.getElementById("companies-tbody").innerHTML = rows
+        .map(
+          (c) => `
+          <tr>
+            <td class="muted">#${c.id}</td>
+            <td><strong>${c.company_name}</strong></td>
+            <td><span class="tag">${c.domains}</span></td>
+            <td>${c.vacancies}</td>
+            <td><span class="status-pill status-${c.status}">${c.status}</span></td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    /* Commented out until Features 2 & 3
+    function renderRoles() {
+      const q = document.getElementById("search-roles").value.toLowerCase();
+      const rows = state.roles.filter((r) => r.domain_name.toLowerCase().includes(q));
+      document.getElementById("roles-tbody").innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td class="muted">#${r.id}</td>
+            <td><strong>${r.domain_name}</strong></td>
+            <td>${r.available_vacancies}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderApplications() {
+      const q = document.getElementById("search-applications").value.toLowerCase();
+      const rows = state.applications.filter((a) => {
+        const comp = state.companies.find((c) => c.id === a.companies_id)?.company_name || "";
+        const role = state.roles.find((r) => r.id === a.roles_id)?.domain_name || "";
+        return (
+          a.candidate_name.toLowerCase().includes(q) ||
+          comp.toLowerCase().includes(q) ||
+          role.toLowerCase().includes(q)
+        );
+      });
+      document.getElementById("applications-tbody").innerHTML = rows
+        .map((a) => {
+          const comp = state.companies.find((c) => c.id === a.companies_id)?.company_name || "Unknown";
+          const role = state.roles.find((r) => r.id === a.roles_id)?.domain_name || "Unknown";
+          return `
+            <tr>
+              <td class="muted">#${a.id}</td>
+              <td><strong>${a.candidate_name}</strong></td>
+              <td>${comp}</td>
+              <td><span class="tag">${role}</span></td>
+              <td>${a.qualification}</td>
+              <td class="muted">${a.applied_at}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+    */
+
+    function renderAll() {
+      renderStats();
+      renderCompanies();
+      /* Commented out until Features 2 & 3
+      renderSelects();
+      renderRoles();
+      renderApplications();
+      */
+    }
+
+    // Forms (dummy client-side inserts)
+    document.getElementById("company-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.companies.push({
+        id: state.companies.length ? Math.max(...state.companies.map((c) => c.id)) + 1 : 1,
+        company_name: document.getElementById("comp-name").value.trim(),
+        domains: document.getElementById("comp-domain").value.trim(),
+        vacancies: Number(document.getElementById("comp-vacancies").value),
+        status: document.getElementById("comp-status").value,
+      });
+      e.target.reset();
+      renderAll();
+    });
+
+    /* Commented out until Features 2 & 3
+    document.getElementById("role-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.roles.push({
+        id: state.roles.length ? Math.max(...state.roles.map((r) => r.id)) + 1 : 1,
+        domain_name: document.getElementById("role-name").value.trim(),
+        available_vacancies: Number(document.getElementById("role-vacancies").value),
+      });
+      e.target.reset();
+      renderAll();
+    });
+
+    document.getElementById("application-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      state.applications.push({
+        id: state.applications.length ? Math.max(...state.applications.map((a) => a.id)) + 1 : 1,
+        companies_id: Number(document.getElementById("app-company").value),
+        roles_id: Number(document.getElementById("app-role").value),
+        candidate_name: document.getElementById("app-candidate").value.trim(),
+        qualification: document.getElementById("app-qualification").value.trim(),
+        applied_at: now,
+      });
+      e.target.reset();
+      renderAll();
+    });
+    */
+
+    // Search filters
+    // document.getElementById("search-applications").addEventListener("input", renderApplications);
+    document.getElementById("search-companies").addEventListener("input", renderCompanies);
+    // document.getElementById("search-roles").addEventListener("input", renderRoles);
+
+    renderAll();
+  </script> -->
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -10,3 +10,4 @@ const client = new Pool({
   database: process.env.DB_NAME,
 });
 export default client;
+    
