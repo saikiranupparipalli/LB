@@ -1,4 +1,4 @@
-import { fetchGetCompanies } from "./api.js";
+import { fetchGetCompanies, fetchAddCompany } from "./api.js";
 
 let companies = [];
 
@@ -44,3 +44,26 @@ async function loadCompanies() {
   }
 }
 loadCompanies();
+
+// Handle Add Company form submission
+document.getElementById("company-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const companyName = document.getElementById("comp-name").value.trim();
+  const domain = document.getElementById("comp-domain").value.trim();
+  const vacancy = Number(document.getElementById("comp-vacancies").value);
+  const status = document.getElementById("comp-status").value;
+
+  try {
+    const res = await fetchAddCompany(companyName, domain, vacancy, status);
+    companies.push(res.message);
+    e.target.reset();
+    renderStats();
+    renderCompanies();
+  } catch (error) {
+    console.error("Failed to add company:", error);
+  }
+});
+
+// Filter companies table as user types
+document.getElementById("search-companies").addEventListener("input", renderCompanies);
