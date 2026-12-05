@@ -54,3 +54,35 @@ export async function fetchAddRole(domain, vacancy) {
   }
   return response.json();
 }
+// --- applications ---
+export async function fetchGetApplication() {
+  const response = await fetch(`${API_BASE}/api/applications`);
+  if (!response.ok) {
+    throw new Error(`HTTP${response.status}`);
+  }
+  return response.json();
+}
+
+export async function fetchAddApplication(
+  candidateName,
+  qualification,
+  rolesId,
+  companiesId,
+) {
+  const response = await fetch(`${API_BASE}/api/addapplication`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      candidateName,
+      qualification,
+      rolesId,
+      companiesId,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP: ${response.status}`);
+  }
+  return response.json();
+}

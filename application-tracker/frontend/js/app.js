@@ -3,10 +3,13 @@ import {
   fetchAddCompany,
   fetchGetroles,
   fetchAddRole,
+  fetchGetApplication,
+  fetchAddApplication,
 } from "./api.js";
 
 let companies = [];
 let roles = [];
+let applications = [];
 
 function renderStats() {
   document.getElementById("stat-companies").textContent = companies.length;
@@ -17,9 +20,19 @@ function renderStats() {
     (sum, r) => sum + Number(r.available_vacancies || 0),
     0,
   );
-  /* Commented out until Feature 3
-      document.getElementById("stat-applications").textContent = state.applications.length;
-      */
+  document.getElementById("stat-applications").textContent = applications.length;
+}
+
+function renderSelects() {
+  const compSelect = document.getElementById("app-company");
+  compSelect.innerHTML = companies
+    .map((c) => `<option value="${c.id}">${c.company_name} (${c.status})</option>`)
+    .join("");
+
+  const roleSelect = document.getElementById("app-role");
+  roleSelect.innerHTML = roles
+    .map((r) => `<option value="${r.id}">${r.domain_name} (${r.available_vacancies} open)</option>`)
+    .join("");
 }
 function renderCompanies() {
   const q = document.getElementById("search-companies").value.toLowerCase();
@@ -47,6 +60,7 @@ async function loadCompanies() {
     console.log(res);
     companies = res.message;
     renderStats();
+    renderSelects();
     renderCompanies();
   } catch (error) {
     throw error;
@@ -68,6 +82,7 @@ document.getElementById("company-form").addEventListener("submit", async (e) => 
     companies.push(res.message);
     e.target.reset();
     renderStats();
+    renderSelects();
     renderCompanies();
   } catch (error) {
     console.error("Failed to add company:", error);
@@ -108,6 +123,7 @@ async function loadRoles() {
     const res = await fetchGetroles();
     roles = res.message;
     renderStats();
+    renderSelects();
     renderRoles();
   } catch (error) {
     console.error("Failed to load roles:", error);
@@ -126,6 +142,7 @@ document.getElementById("role-form").addEventListener("submit", async (e) => {
     roles.push(res.message);
     e.target.reset();
     renderStats();
+    renderSelects();
     renderRoles();
   } catch (error) {
     console.error("Failed to add role:", error);
@@ -133,3 +150,67 @@ document.getElementById("role-form").addEventListener("submit", async (e) => {
 });
 
 document.getElementById("search-roles").addEventListener("input", renderRoles);
+
+// --- Applications ---
+function renderApplications() {
+  const q = document.getElementById("search-applications").value.toLowerCase();
+  const rows = applications.filter(
+    (a) =>
+      a.candidate_name.toLowerCase().includes(q) ||
+      (a.company_name || "").toLowerCase().includes(q) ||
+      (a.domain_name || "").toLowerCase().includes(q),
+  );
+  document.getElementById("applications-tbody").innerHTML = rows
+    .map((a) => {
+      const appliedAt = a.applied_at ? new Date(a.applied_at).toLocaleString() : "";
+      return `
+          <tr>
+            <td class="muted">#${a.id}</td>
+            <td><strong>${a.candidate_name}</strong></td>
+            <td>${a.company_name || "Unknown"}</td>
+            <td><span class="tag">${a.domain_name || "Unknown"}</span></td>
+            <td>${a.qualification}</td>
+            <td class="muted">${appliedAt}</td>
+          </tr>`;
+    })
+    .join("");
+}
+
+async function loadApplications() {
+  try {
+    const res = await fetchGetApplication();
+    applications = res.message;
+    renderStats();
+    renderApplications();
+  } catch (error) {
+    console.error("Failed to load applications:", error);
+  }
+}
+loadApplications();
+
+document.getElementById("application-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const candidateName = document.getElementById("app-candidate").value.trim();
+  const companiesId = Number(document.getElementById("app-company").value);
+  const rolesId = Number(document.getElementById("app-role").value);
+  const qualification = document.getElementById("app-qualification").value.trim();
+
+  try {
+    const res = await fetchAddApplication(
+      candidateName,
+      qualification,
+      rolesId,
+      companiesId,
+    );
+    applications.push(res.message);
+    e.target.reset();
+    await Promise.all([loadCompanies(), loadRoles()]);
+    renderStats();
+    renderApplications();
+  } catch (error) {
+    console.error("Failed to submit application:", error);
+  }
+});
+
+document.getElementById("search-applications").addEventListener("input", renderApplications);
