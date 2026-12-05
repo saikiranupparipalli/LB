@@ -30,3 +30,27 @@ export async function fetchAddCompany(companyName, domain, vacancy, status) {
   }
   return res.json();
 }
+
+// ---Job roles---
+
+export async function fetchGetroles() {
+  const response = await fetch(`${API_BASE}/api/roles`);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
+export async function fetchAddRole(domain, vacancy) {
+  const response = await fetch(`${API_BASE}/api/addrole`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ domain, vacancy }),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}

@@ -1,6 +1,7 @@
 import { addCompany, getCompanies } from "../services/companies.js";
+import { roles, addRoles } from "../services/roles.js";
 
-async function companiesController(req, res) {
+export async function companiesController(req, res) {
   try {
     const data = await getCompanies();
     return res.status(200).json({
@@ -31,4 +32,35 @@ export async function addCompanyController(req, res) {
   }
 }
 
-export default companiesController;
+// --- Job roles ---
+export async function getRoles(_, res) {
+  try {
+    const response = await roles();
+    return res.status(200).json({
+      success: true,
+      message: response,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: `something went wrong (rolesController) ${error.message}`,
+    });
+  }
+}
+
+export async function addRole(req, res) {
+  try {
+    const { domain, vacancy } = req.body;
+    const response = await addRoles(domain, vacancy);
+
+    return res.status(200).json({
+      success: true,
+      message: response,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: `something went wrong (addroleController) ${error.message}`,
+    });
+  }
+}

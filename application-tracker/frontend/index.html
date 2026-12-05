@@ -31,22 +31,22 @@
           <div class="stat-label">Pending Companies</div>
           <div class="stat-value" id="stat-pending">0</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Role Vacancies</div>
+          <div class="stat-value" id="stat-vacancies">0</div>
+        </div>
         <!--
-      <div class="stat-card">
-        <div class="stat-label">Total Role Vacancies</div>
-        <div class="stat-value" id="stat-vacancies">0</div>
-      </div>
       <div class="stat-card">
         <div class="stat-label">Applications</div>
         <div class="stat-value" id="stat-applications">0</div>
       </div>
       --></section>
 
-      <!-- Navigation Tabs (only Companies active for Feature 1) -->
+      <!-- Navigation Tabs (Companies & Job Roles active) -->
       <nav class="tabs" role="tablist">
         <!-- <button class="tab-btn" data-tab="applications">Applications</button> -->
         <button class="tab-btn active" data-tab="companies">Companies</button>
-        <!-- <button class="tab-btn" data-tab="roles">Job Roles</button> -->
+        <button class="tab-btn" data-tab="roles">Job Roles</button>
       </nav>
 
       <!-- Applications Panel (commented out until Feature 3)
@@ -175,8 +175,8 @@
         </div>
       </section>
 
-      <!-- Roles Panel (commented out until Feature 2)
-    <section id="panel-roles" class="panel">
+      <!-- Roles Panel (Feature 2) -->
+      <section id="panel-roles" class="panel">
       <div class="card">
         <div class="card-header">
           <h2>Job Roles</h2>
@@ -213,7 +213,7 @@
         </form>
       </div>
     </section>
-    --></main>
+    </main>
 
     <!-- Module script to verify frontend -> backend (CORS) -> PostgreSQL connectivity -->
     <script type="module">
